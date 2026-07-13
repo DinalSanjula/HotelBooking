@@ -66,6 +66,23 @@ public class RoomService {
                 .build();
     }
 
+    public RoomResponse updateRoom(Long id, RoomRequest roomRequest) {
+        Room room = getRoomById(id);
+
+        if (roomRepository.existsByRoomNumber(roomRequest.getRoomNumber()) && !room.getRoomNumber().equals(roomRequest.getRoomNumber())) {
+            throw new DuplicateResourceException("Room number: " + roomRequest.getRoomNumber() + " already exists");
+        }
+
+        room.setRoomNumber(roomRequest.getRoomNumber());
+        room.setType(roomRequest.getType());
+        room.setPricePerNight(roomRequest.getPricePerNight());
+        room.setStatus(roomRequest.getStatus());
+        room.setCapacity(roomRequest.getCapacity());
+        room.setDescription(roomRequest.getDescription());
+
+        return toResponse(roomRepository.save(room));
+    }
+
 
 
 }

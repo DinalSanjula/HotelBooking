@@ -17,14 +17,14 @@ public class RoomRequest {
     @Size(max = 10,message = "Room number cannot exceed 10 characters")
     private String roomNumber;
 
-    @NotBlank(message = "Room type is required")
+    @NotNull(message = "Room type is required")
     private RoomType type;
 
     @NotNull(message = "Price per night is required")
     @DecimalMin(value = "0.0", inclusive = false, message = "Price must be greater than 0")
     private BigDecimal pricePerNight;
 
-    @NotBlank(message = "Room status is required")
+    @NotNull(message = "Room status is required")
     private RoomStatus status;
 
     @NotNull(message = "Capacity is required")
