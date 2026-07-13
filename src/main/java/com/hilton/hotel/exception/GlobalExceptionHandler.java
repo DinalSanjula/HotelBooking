@@ -21,4 +21,17 @@ public class GlobalExceptionHandler {
         );
 
     }
+
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<ApiErrorResponse> handleDuplicateResource(DuplicateResourceException ex
+            , HttpServletRequest request) {
+
+        ApiErrorResponse errorResponse =  ApiErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("Duplicate Resource")
+                .message(ex.getMessage())
+                .build();
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorResponse);
+
+    }
 }
