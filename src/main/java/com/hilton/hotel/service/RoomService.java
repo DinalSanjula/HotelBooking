@@ -2,7 +2,9 @@ package com.hilton.hotel.service;
 
 
 import com.hilton.hotel.domain.Room;
+import com.hilton.hotel.dto.request.RoomRequest;
 import com.hilton.hotel.dto.response.RoomResponse;
+import com.hilton.hotel.exception.ResourceNotFoundException;
 import com.hilton.hotel.repository.RoomRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,40 @@ public class RoomService {
     public List<Room> getAllrooms(){
         return roomRepository.findAll();
     };
+
+    @Transactional(readOnly = true)
+    public Room getRoomById(Long id){
+        return roomRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException(id.toString() ));
+    }
+
+    public RoomResponse createRoom(RoomRequest roomRequest){
+
+        Room room = Room.builder()
+                .roomNumber(roomRequest.getRoomNumber())
+                .type(roomRequest.getType())
+                .pricePerNight(roomRequest.getPricePerNight())
+                .status(roomRequest.getStatus())
+                .capacity(roomRequest.getCapacity())
+                .description(roomRequest.getDescription())
+                .build();
+
+        return toResponse(roomRepository.save(room));
+    }
+
+    private RoomResponse toResponse(Room room) {
+
+        return RoomResponse.builder()
+                .id(room.getId())
+                .roomNumber(room.getRoomNumber())
+                .type(room.getType().name())
+                .pricePerNight(room.getPricePerNight())
+                .status(room.getStatus().name())
+                .capacity(room.getCapacity())
+                .description(room.getDescription())
+                .build();
+    }
+
+
 
 }
 
