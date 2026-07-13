@@ -2,10 +2,12 @@ package com.hilton.hotel.controller;
 
 
 import com.hilton.hotel.dto.response.RoomResponse;
+import com.hilton.hotel.exception.ResourceNotFoundException;
 import com.hilton.hotel.service.RoomService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,4 +30,12 @@ public class RoomController {
 
         return ResponseEntity.ok(rooms);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<RoomResponse> getRoomById(@PathVariable Long id) throws ResourceNotFoundException {
+        return ResponseEntity.ok(RoomResponse.from(roomService.getRoomById(id)));
+
+    };
+
+
 }
