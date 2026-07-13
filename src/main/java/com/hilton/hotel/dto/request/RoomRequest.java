@@ -3,10 +3,7 @@ package com.hilton.hotel.dto.request;
 
 import com.hilton.hotel.domain.RoomStatus;
 import com.hilton.hotel.domain.RoomType;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,6 +14,7 @@ import java.math.BigDecimal;
 public class RoomRequest {
 
     @NotBlank(message = "Room number is required")
+    @Size(max = 10,message = "Room number cannot exceed 10 characters")
     private String roomNumber;
 
     @NotBlank(message = "Room type is required")
@@ -31,7 +29,9 @@ public class RoomRequest {
 
     @NotNull(message = "Capacity is required")
     @Min(value = 1, message = "Capacity must be at least 1")
+    @Max(value = 5, message = "Capacity cannot exceed 10")
     private Integer capacity;
 
+    @Size(max = 1000,message = "Description cannot exceed 1000 characters")
     private String description;
 }

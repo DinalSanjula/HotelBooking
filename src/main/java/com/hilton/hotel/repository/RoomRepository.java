@@ -11,6 +11,6 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     //get all available rooms
     List<Room> findByStatus(RoomStatus status);
 
-
+    boolean existsByRoomNumber(String roomNumber);
 
 }
