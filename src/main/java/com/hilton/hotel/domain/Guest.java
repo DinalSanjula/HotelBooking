@@ -22,6 +22,9 @@ public class Guest {
     @Column(nullable = false)
     private String firstName;
 
+    @Column(name = "keycloak_id", unique = true,nullable = false)
+    private String keycloakId;
+
     @Column(nullable = false)
     private String lastName;
 
