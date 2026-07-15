@@ -22,6 +22,9 @@ public class Guest {
     @Column(nullable = false)
     private String firstName;
 
+    @Column(name = "keycloak_id", unique = true,nullable = false)
+    private String keycloakId;
+
     @Column(nullable = false)
     private String lastName;
 
@@ -31,9 +34,6 @@ public class Guest {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
-    @Enumerated(EnumType.STRING)
-    private UserRole role;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
